@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Megha Kumari — CEO, The Tech Attic</title>
+<meta name="description" content="Megha Kumari — CEO of The Tech Attic. Turning business ideas into practical digital products: mobile & web apps, SaaS, AI automation, CRM & HRMS." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b0b0d;
+    --bg-2: #121216;
+    --card: #16161b;
+    --line: #26262e;
+    --text: #ececf1;
+    --muted: #9a9aa6;
+    --accent: #ff7a1a;
+    --accent-2: #ffb347;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.15; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11, 11, 13, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: "Space Grotesk"; font-weight: 700; font-size: 1.15rem; }
+  .logo span { color: var(--accent); }
+  .links { display: flex; gap: 28px; font-size: 0.92rem; color: var(--muted); }
+  .links a:hover { color: var(--text); }
+  @media (max-width: 720px) { .links { display: none; } }
+
+  /* Hero */
+  .hero { position: relative; padding: 110px 0 90px; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -40% -20% auto auto; width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(255, 122, 26, 0.22), transparent 60%);
+    pointer-events: none;
+  }
+  .hero .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+  @media (max-width: 860px) { .hero .grid { grid-template-columns: 1fr; } .avatar { order: -1; } }
+  .tag { color: var(--accent); font-size: 0.85rem; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.3rem); margin-bottom: 18px; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { color: var(--muted); font-size: 1.12rem; max-width: 560px; margin-bottom: 32px; }
+  .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { padding: 13px 24px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; border: 1px solid var(--line); transition: 0.2s; }
+  .btn.primary { background: var(--accent); color: #111; border-color: var(--accent); }
+  .btn.primary:hover { background: var(--accent-2); }
+  .btn:not(.primary):hover { border-color: var(--accent); color: var(--accent); }
+  .avatar {
+    justify-self: center; width: 280px; height: 280px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: conic-gradient(from 200deg, var(--accent), var(--accent-2), #2a2a33, var(--accent));
+    padding: 4px;
+  }
+  .avatar .inner {
+    width: 100%; height: 100%; border-radius: 50%; background: var(--bg-2);
+    display: grid; place-items: center; font-family: "Space Grotesk"; font-size: 5rem; font-weight: 700;
+    overflow: hidden;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .stats { display: flex; gap: 40px; margin-top: 44px; flex-wrap: wrap; }
+  .stat b { display: block; font-family: "Space Grotesk"; font-size: 1.9rem; color: var(--text); }
+  .stat span { color: var(--muted); font-size: 0.88rem; }
+
+  /* Sections */
+  section { padding: 90px 0; border-top: 1px solid var(--line); }
+  .eyebrow { color: var(--accent); font-size: 0.82rem; margin-bottom: 10px; }
+  section h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 36px; }
+  .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+  .about p { color: #c9c9d2; margin-bottom: 16px; }
+  .about p strong { color: var(--text); }
+  .highlight {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px;
+  }
+  .highlight h3 { font-size: 1.1rem; margin-bottom: 14px; }
+  .highlight li { list-style: none; padding: 9px 0; border-bottom: 1px dashed var(--line); color: #c9c9d2; display: flex; gap: 10px; }
+  .highlight li:last-child { border-bottom: none; }
+  .highlight li::before { content: "→"; color: var(--accent); }
+
+  /* Services */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .card .icon { font-size: 1.6rem; margin-bottom: 14px; }
+  .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 0.93rem; }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .item { position: relative; padding-bottom: 38px; }
+  .item:last-child { padding-bottom: 0; }
+  .item::before {
+    content: ""; position: absolute; left: -28px; top: 6px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .item.now::before { background: var(--accent); box-shadow: 0 0 0 6px rgba(255, 122, 26, 0.18); }
+  .item .when { color: var(--muted); font-size: 0.82rem; }
+  .item h3 { font-size: 1.2rem; margin: 4px 0 2px; }
+  .item .org { color: var(--accent-2); font-size: 0.95rem; margin-bottom: 8px; }
+  .item p { color: #c9c9d2; max-width: 680px; }
+  .pill { display: inline-block; font-size: 0.7rem; padding: 2px 9px; border-radius: 999px; background: rgba(255, 122, 26, 0.15); color: var(--accent); margin-left: 8px; vertical-align: middle; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip { font-size: 0.78rem; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+
+  /* Education */
+  .edu { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .edu .card .when { color: var(--muted); font-size: 0.8rem; }
+  .edu .card .grade { margin-top: 10px; font-size: 0.85rem; color: var(--accent-2); }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact h2 { margin-bottom: 14px; }
+  .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 32px; }
+  .contact .btns { justify-content: center; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.show { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Megha<span>.</span></a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap grid">
+    <div>
+      <p class="tag mono">// CEO @ The Tech Attic · Delhi, India</p>
+      <h1>Hi, I'm Megha.<br />I turn ideas into <em>real digital products.</em></h1>
+      <p class="lead">From understanding the problem and designing the experience to building, testing, launching and scaling the technology. Your vision. Our technology.</p>
+      <div class="btns">
+        <a class="btn primary" href="#contact">Let's work together</a>
+        <a class="btn" href="#services">What I do</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>20+</b><span>digital products shipped</span></div>
+        <div class="stat"><b>Gold</b><span>Medalist, M.Sc. Physics</span></div>
+        <div class="stat"><b>PhD</b><span>AI in teacher education</span></div>
+      </div>
+    </div>
+    <div class="avatar">
+      <!-- Put your photo next to this file as "photo.jpg" and it will show here -->
+      <div class="inner"><img src="photo.jpg" alt="Megha Kumari" onerror="this.replaceWith('MK')" /></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <p class="eyebrow mono">01 / about</p>
+    <h2>Where business, technology and people meet.</h2>
+    <div class="about">
+      <div class="reveal">
+        <p>I'm the <strong>CEO of The Tech Attic</strong>, a technology company that helps businesses turn ideas, operational challenges and product requirements into real digital products.</p>
+        <p>My journey has been a little unconventional. I come from a background in <strong>Physics, Education and Research</strong>. I was a <strong>Gold Medalist in M.Sc. Physics</strong> and worked as an Assistant Professor while pursuing my <strong>PhD in Education</strong>, where my research explores the use of Artificial Intelligence in teacher education.</p>
+        <p>That background shaped how I approach technology today: with curiosity, structured problem-solving, and a strong focus on understanding the person who will actually use the product.</p>
+      </div>
+      <div class="highlight reveal">
+        <h3>I can help you</h3>
+        <ul>
+          <li>Build a new digital product</li>
+          <li>Turn an idea into an MVP</li>
+          <li>Modernize an existing application</li>
+          <li>Automate a business workflow with AI</li>
+          <li>Build custom software for your organization</li>
+          <li>Take a product from prototype to production</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <p class="eyebrow mono">02 / services</p>
+    <h2>What we build at The Tech Attic.</h2>
+    <div class="cards">
+      <div class="card reveal"><div class="icon">📱</div><h3>Mobile Apps</h3><p>iOS and Android applications built for real users and real scale.</p></div>
+      <div class="card reveal"><div class="icon">🌐</div><h3>Web Platforms</h3><p>Web design and development, from landing pages to full platforms.</p></div>
+      <div class="card reveal"><div class="icon">☁️</div><h3>SaaS & Custom Software</h3><p>Custom software products tailored to how your business works.</p></div>
+      <div class="card reveal"><div class="icon">🤖</div><h3>AI Agents & Automation</h3><p>AI-powered products, agents and workflow automation.</p></div>
+      <div class="card reveal"><div class="icon">📊</div><h3>CRM & HRMS</h3><p>Customer and HR management platforms and admin panels.</p></div>
+      <div class="card reveal"><div class="icon">🔌</div><h3>APIs & Integrations</h3><p>Backend systems, APIs and third-party integrations.</p></div>
+      <div class="card reveal"><div class="icon">🎨</div><h3>UI/UX Design</h3><p>User experience and digital product design that people enjoy using.</p></div>
+      <div class="card reveal"><div class="icon">✅</div><h3>Product QA & Testing</h3><p>Product, API and end-to-end testing before anything goes live.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <p class="eyebrow mono">03 / experience</p>
+    <h2>Experience.</h2>
+    <div class="timeline">
+      <div class="item now reveal">
+        <span class="when mono">Aug 2026 — Present · Delhi, India</span>
+        <h3>CEO <span class="pill">Current</span></h3>
+        <div class="org">The Tech Attic · Full-time</div>
+        <p>Leading a technology company that has shipped 20+ digital products across mobile, web, SaaS, AI and custom software, working closely with clients to find the right technology approach and turn ideas into products that work in the real world.</p>
+        <div class="chips"><span class="chip">Project Management</span><span class="chip">Product Testing</span><span class="chip">Product Design</span><span class="chip">Client Strategy</span></div>
+      </div>
+      <div class="item now reveal">
+        <span class="when mono">Mar 2026 — Present · Remote</span>
+        <h3>Product QA & Testing <span class="pill">Current</span></h3>
+        <div class="org">Vahaan Bazar · Freelance</div>
+        <p>Leading quality assurance and testing for the Vahaan Bazar digital platform, covering product and API testing across the app and admin panel.</p>
+        <div class="chips"><span class="chip">Product Testing</span><span class="chip">API Testing</span><span class="chip">QA</span></div>
+      </div>
+      <div class="item reveal">
+        <span class="when mono">Aug 2024 — Dec 2024 · Saharsa, Bihar</span>
+        <h3>Assistant Professor</h3>
+        <div class="org">East N West Training College · Full-time</div>
+        <p>Taught teacher-education courses while pursuing doctoral research on AI in teacher education.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <p class="eyebrow mono">04 / education</p>
+    <h2>Education.</h2>
+    <div class="edu">
+      <div class="card reveal"><span class="when mono">Aug 2026 — Jun 2028</span><h3>MBA, IT Project Management</h3><p>Chandigarh University</p></div>
+      <div class="card reveal"><span class="when mono">Jan 2025 — Present</span><h3>PhD, Education</h3><p>Central University of Haryana, Mahendergarh</p><div class="grade">Research: AI in teacher education</div></div>
+      <div class="card reveal"><span class="when mono">Jul 2022 — Mar 2024</span><h3>M.Sc. Physics 🥇</h3><p>Bhupendra Narayan Mandal University, Madhepura</p><div class="grade">Gold Medalist · Grade 8.81</div></div>
+      <div class="card reveal"><span class="when mono">Dec 2020 — May 2022</span><h3>M.Ed., Education</h3><p>Central University of South Bihar</p><div class="grade">Grade 7.92</div></div>
+      <div class="card reveal"><span class="when mono">Jul 2018 — Dec 2020</span><h3>B.Ed., Education</h3><p>Central University of Jharkhand</p><div class="grade">Grade 9.38</div></div>
+      <div class="card reveal"><span class="when mono">Jul 2015 — May 2018</span><h3>B.Sc. Physics</h3><p>Patna Women's College</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow mono">05 / contact</p>
+    <h2>Have an idea? Let's build it.</h2>
+    <p>Founder, business owner or organization looking to build something new? Available remote or in person in Delhi. I'd be happy to connect.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:meghak068@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/megha-cuh" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> Megha Kumari · The Tech Attic — Your vision. Our technology.</div>
+</footer>
+
+<script>
+  document.getElementById("y").textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
